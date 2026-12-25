@@ -1,271 +1,227 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEW ORDER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEW ORDER 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#eaf2ff;font-family:Tahoma,Arial;padding:15px}
-header{text-align:center;padding:15px;background:#14243a;border-radius:15px;border:1px solid #245078}
-h1{color:#38bdff;margin:5px}
-h2{font-size:18px;color:#55c5ff}
-p{line-height:1.8}
-.panel{background:#142238;border:1px solid #263e5b;border-radius:13px;padding:14px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{background:#0d192a;padding:12px;border-radius:10px;text-align:center}
-.stat b{display:block;color:#4cc7ff;font-size:19px;margin-top:8px}
-button,select{width:100%;padding:13px;margin:5px 0;border:0;border-radius:9px;font-family:Tahoma;font-size:14px}
-button{background:#087fc2;color:white;font-weight:bold;cursor:pointer}
-button:active{background:#045b8c}
-select{background:#0d192a;color:white;border:1px solid #34516e}
-.small{font-size:12px;color:#a9bfd5}
-.good{color:#54e6a2}
-.bad{color:#ff7777}
-#log{max-height:180px;overflow:auto;text-align:right;font-size:13px;line-height:2}
-footer{text-align:center;color:#7189a5;font-size:11px;padding:20px}
+body{margin:0;background:#09111e;color:#eaf2ff;font-family:Tahoma}
+header{background:#13243a;padding:18px;text-align:center;border-bottom:2px solid #168bd0}
+h1{color:#42c8ff;margin:5px}
+h2{font-size:17px;color:#4dc6ff}
+main{padding:12px;max-width:850px;margin:auto}
+.panel{background:#14243a;border:1px solid #29425e;border-radius:13px;padding:13px;margin:12px 0}
+button,select{width:100%;padding:12px;margin:5px 0;border:0;border-radius:8px;font-family:Tahoma}
+button{background:#087fc2;color:white;font-weight:bold}
+button:active{background:#07517d}
+select{background:#0b192a;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat{background:#0b192a;padding:12px;text-align:center;border-radius:9px;font-size:12px}
+.stat strong{display:block;color:#4cc8ff;font-size:19px;margin:7px}
+.map{width:100%;background:#071b2b;border-radius:10px;border:1px solid #245477}
+.land{fill:#286b78;stroke:#8ac6c5;stroke-width:2;cursor:pointer}
+.land:hover{fill:#42a8a4}
+.country{fill:#f6d36c;stroke:#fff;stroke-width:1.5;cursor:pointer}
+.maptext{fill:white;font-size:12px;font-family:Tahoma;pointer-events:none}
+.log{font-size:12px;line-height:2;max-height:160px;overflow:auto}
+.muted{color:#a6bdd2;font-size:12px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🌍 NEW ORDER</h1>
-<p>شبیه‌ساز مدیریت کشور و قدرت جهانی</p>
-<span class="small">نسخه 1.0 | حالت آفلاین</span>
+شبیه‌ساز مدیریت قدرت جهانی
+<div class="muted">نسخه 2.0 | آفلاین</div>
 </header>
+<main>
 
-<section class="panel" id="setup">
-<h2>🏳️ انتخاب کشور</h2>
-<p>کشوری را برای شروع حکومت انتخاب کن:</p>
-<select id="country">
-<option>ایران</option>
-<option>آمریکا</option>
-<option>چین</option>
-<option>روسیه</option>
-<option>آلمان</option>
-<option>فرانسه</option>
-<option>ژاپن</option>
-<option>هند</option>
-<option>ترکیه</option>
-<option>عربستان</option>
-<option>برزیل</option>
-<option>مصر</option>
+<section class="panel" id="start">
+<h2>🏛️ تشکیل دولت جدید</h2>
+<p>کشور موردنظر خود را انتخاب کن:</p>
+<select id="choice">
+<option>ایران</option><option>آمریکا</option>
+<option>چین</option><option>روسیه</option>
+<option>آلمان</option><option>فرانسه</option>
+<option>ژاپن</option><option>هند</option>
+<option>ترکیه</option><option>عربستان</option>
+<option>برزیل</option><option>مصر</option>
 </select>
 <button onclick="startGame()">شروع حکومت</button>
 </section>
 
-<main id="game" style="display:none">
+<div id="game" style="display:none">
 
 <section class="panel">
-<h2>🏛️ دولت شما</h2>
-<p>کشور: <b id="countryName"></b></p>
-<p>سال حکومت: <b id="year">2026</b></p>
-<div class="grid">
-<div class="stat">💰 بودجه<b id="money">100</b><small>میلیارد دلار</small></div>
-<div class="stat">📈 اقتصاد<b id="economy">60</b><small>از 100</small></div>
-<div class="stat">😊 رضایت مردم<b id="people">65</b><small>از 100</small></div>
-<div class="stat">🏗️ زیرساخت<b id="infra">50</b><small>از 100</small></div>
-<div class="stat">🌐 اعتبار جهانی<b id="world">40</b><small>از 100</small></div>
-<div class="stat">🛡️ ثبات دولت<b id="stability">70</b><small>از 100</small></div>
+<h2>📊 وضعیت کشور</h2>
+<div>کشور: <b id="nation"></b></div>
+<div>سال: <b id="year"></b></div>
+<div class="grid" style="margin-top:12px">
+<div class="stat">💰 بودجه<strong id="money"></strong>میلیارد دلار</div>
+<div class="stat">📈 اقتصاد<strong id="economy"></strong>از ۱۰۰</div>
+<div class="stat">😊 رضایت مردم<strong id="people"></strong>از ۱۰۰</div>
+<div class="stat">🏗️ زیرساخت<strong id="infra"></strong>از ۱۰۰</div>
+<div class="stat">🛡️ قدرت دفاعی<strong id="army"></strong>از ۱۰۰</div>
+<div class="stat">🌐 اعتبار جهانی<strong id="world"></strong>از ۱۰۰</div>
 </div>
 </section>
 
 <section class="panel">
-<h2>📋 تصمیم‌های دولت</h2>
-<button onclick="decision('roads')">🏗️ توسعه زیرساخت‌ها (15 میلیارد)</button>
-<button onclick="decision('jobs')">👷 ایجاد فرصت‌های شغلی (12 میلیارد)</button>
-<button onclick="decision('health')">🏥 سرمایه‌گذاری در خدمات عمومی (10 میلیارد)</button>
-<button onclick="decision('tax')">💵 اصلاح مالیات و درآمد دولت</button>
-<button onclick="decision('research')">🔬 سرمایه‌گذاری در فناوری (18 میلیارد)</button>
+<h2>🗺️ نقشه تعاملی جهان</h2>
+<p class="muted">برای انتخاب کشور روی نشان زرد آن کلیک کن.</p>
+<svg class="map" viewBox="0 0 600 300">
+<path class="land" d="M35 70 L80 35 155 30 190 70 160 115 130 145 90 130 55 110Z"/>
+<path class="land" d="M140 155 L180 145 205 185 185 250 160 275 145 225Z"/>
+<path class="land" d="M260 65 L300 45 345 65 335 100 300 110 275 95Z"/>
+<path class="land" d="M275 115 L340 105 365 150 340 220 300 235 270 175Z"/>
+<path class="land" d="M335 50 L420 30 505 55 560 95 535 145 480 135 445 160 390 120 350 100Z"/>
+<path class="land" d="M455 190 L495 180 520 205 500 245 470 235Z"/>
+<g onclick="selectCountry('آمریکا')" class="country"><circle cx="110" cy="90" r="7"/><text x="110" y="78" class="maptext" text-anchor="middle">آمریکا</text></g>
+<g onclick="selectCountry('برزیل')" class="country"><circle cx="175" cy="205" r="7"/><text x="175" y="192" class="maptext" text-anchor="middle">برزیل</text></g>
+<g onclick="selectCountry('فرانسه')" class="country"><circle cx="295" cy="83" r="7"/><text x="295" y="70" class="maptext" text-anchor="middle">فرانسه</text></g>
+<g onclick="selectCountry('مصر')" class="country"><circle cx="325" cy="150" r="7"/><text x="325" y="137" class="maptext" text-anchor="middle">مصر</text></g>
+<g onclick="selectCountry('ایران')" class="country"><circle cx="375" cy="115" r="7"/><text x="375" y="102" class="maptext" text-anchor="middle">ایران</text></g>
+<g onclick="selectCountry('روسیه')" class="country"><circle cx="430" cy="70" r="7"/><text x="430" y="57" class="maptext" text-anchor="middle">روسیه</text></g>
+<g onclick="selectCountry('چین')" class="country"><circle cx="475" cy="110" r="7"/><text x="475" y="97" class="maptext" text-anchor="middle">چین</text></g>
+<g onclick="selectCountry('هند')" class="country"><circle cx="430" cy="155" r="7"/><text x="430" y="142" class="maptext" text-anchor="middle">هند</text></g>
+<g onclick="selectCountry('ژاپن')" class="country"><circle cx="530" cy="130" r="7"/><text x="530" y="117" class="maptext" text-anchor="middle">ژاپن</text></g>
+<g onclick="selectCountry('آلمان')" class="country"><circle cx="320" cy="80" r="7"/><text x="320" y="65" class="maptext" text-anchor="middle">آلمان</text></g>
+<g onclick="selectCountry('ترکیه')" class="country"><circle cx="350" cy="110" r="7"/><text x="350" y="97" class="maptext" text-anchor="middle">ترکیه</text></g>
+<g onclick="selectCountry('عربستان')" class="country"><circle cx="365" cy="165" r="7"/><text x="365" y="185" class="maptext" text-anchor="middle">عربستان</text></g>
+</svg>
+<div id="selected" class="muted">کشوری انتخاب نشده است.</div>
 </section>
 
 <section class="panel">
-<h2>👔 کابینه دولت</h2>
-<p>وزیر اقتصاد: <b id="minister">انتخاب نشده</b></p>
-<select id="ministerChoice">
-<option>مدیر اقتصادی</option>
-<option>کارشناس فناوری</option>
-<option>مدیر توسعه</option>
-</select>
-<button onclick="chooseMinister()">انتصاب وزیر</button>
+<h2>🏛️ مدیریت کشور</h2>
+<button onclick="action('economy')">📈 توسعه اقتصادی (۱۵ میلیارد)</button>
+<button onclick="action('infra')">🏗️ توسعه زیرساخت (۱۲ میلیارد)</button>
+<button onclick="action('people')">🏥 خدمات عمومی (۱۰ میلیارد)</button>
+<button onclick="action('army')">🛡️ تقویت دفاعی (۱۵ میلیارد)</button>
+<button onclick="action('research')">🔬 توسعه فناوری (۱۸ میلیارد)</button>
 </section>
 
 <section class="panel">
-<h2>🤝 دیپلماسی جهانی</h2>
+<h2>🤝 دیپلماسی و تجارت</h2>
 <select id="partner">
-<option>آمریکا</option>
-<option>چین</option>
-<option>روسیه</option>
-<option>آلمان</option>
-<option>فرانسه</option>
-<option>ژاپن</option>
-<option>هند</option>
-<option>ترکیه</option>
-<option>عربستان</option>
-<option>برزیل</option>
+<option>چین</option><option>روسیه</option>
+<option>آمریکا</option><option>آلمان</option>
+<option>فرانسه</option><option>هند</option>
+<option>ترکیه</option><option>ژاپن</option>
 </select>
-<button onclick="diplomacy()">🤝 آغاز گفت‌وگوی دیپلماتیک</button>
-<button onclick="trade()">📦 پیشنهاد همکاری اقتصادی</button>
+<button onclick="diplomacy()">گفت‌وگوی دیپلماتیک</button>
+<button onclick="trade()">ایجاد قرارداد تجاری</button>
 </section>
 
 <section class="panel">
-<h2>📅 مدیریت زمان</h2>
-<p>با پایان هر سال، درآمد و هزینه‌های کشور محاسبه می‌شوند.</p>
-<button onclick="nextYear()">⏩ پایان سال و رفتن به سال بعد</button>
+<h2>📅 گذر زمان</h2>
+<button onclick="nextYear()">⏩ پایان سال و شروع سال جدید</button>
 </section>
 
 <section class="panel">
-<h2>📰 اخبار و رویدادها</h2>
-<div id="log">به کاخ ریاست دولت خوش آمدید. حکومت شما آغاز شده است.</div>
+<h2>📰 اخبار کشور</h2>
+<div class="log" id="news">حکومت شما آغاز شده است.</div>
 </section>
 
 <section class="panel">
-<h2>💾 ذخیره بازی</h2>
-<button onclick="saveGame()">ذخیره بازی</button>
-<button onclick="loadGame()">بارگذاری ذخیره</button>
-<button onclick="resetGame()" style="background:#a52c3a">شروع بازی جدید</button>
+<h2>💾 ذخیره و ادامه بازی</h2>
+<button onclick="save()">ذخیره بازی</button>
+<button onclick="load()">بارگذاری بازی</button>
+<button onclick="reset()">شروع مجدد</button>
 </section>
-
+</div>
 </main>
-
-<footer>NEW ORDER © 2026</footer>
-
 <script>
-let s={};
-
-function startGame(){
-s={
-country:document.getElementById("country").value,
-year:2026,money:100,economy:60,people:65,
-infra:50,world:40,stability:70,minister:"انتخاب نشده"
+let s=null;
+const initial={
+money:100,economy:60,people:65,infra:50,
+army:45,world:40,year:2026
 };
-document.getElementById("setup").style.display="none";
-document.getElementById("game").style.display="block";
-log("حکومت در کشور "+s.country+" آغاز شد.");
+function startGame(){
+s={...initial,country:document.getElementById('choice').value};
+document.getElementById('start').style.display='none';
+document.getElementById('game').style.display='block';
+news('حکومت در '+s.country+' آغاز شد.');
 update();
 }
-
+function selectCountry(c){
+if(!s){document.getElementById('choice').value=c;return}
+document.getElementById('selected').innerText='کشور انتخاب‌شده: '+c;
+}
 function update(){
-for(let k of ["money","economy","people","infra","world","stability"]){
+if(!s)return;
+for(let k of ['money','economy','people','infra','army','world','year'])
 document.getElementById(k).innerText=s[k];
+document.getElementById('nation').innerText=s.country;
 }
-document.getElementById("countryName").innerText=s.country;
-document.getElementById("year").innerText=s.year;
-document.getElementById("minister").innerText=s.minister;
+function news(t){
+let n=document.getElementById('news');
+n.innerHTML='• '+t+'<br>'+n.innerHTML;
 }
-
-function log(t){
-let box=document.getElementById("log");
-box.innerHTML="• "+t+"<br>"+box.innerHTML;
-}
-
 function clamp(){
-for(let k of ["economy","people","infra","world","stability"]){
+for(let k of ['economy','people','infra','army','world'])
 s[k]=Math.max(0,Math.min(100,s[k]));
-}
 s.money=Math.max(0,s.money);
 }
-
-function decision(type){
-if(!s.country)return;
-let cost=0;
-if(type==="roads"){
-cost=15;
-if(s.money<cost)return alert("بودجه کافی نیست!");
-s.money-=cost;s.infra+=12;s.economy+=3;
-log("طرح توسعه زیرساخت‌ها اجرا شد.");
+function action(type){
+if(!s)return;
+let data={
+economy:[15,'economy',9,'رشد اقتصادی'],
+infra:[12,'infra',10,'توسعه زیرساخت'],
+people:[10,'people',9,'افزایش رضایت مردم'],
+army:[15,'army',10,'تقویت دفاعی'],
+research:[18,'economy',7,'پیشرفت فناوری']
+};
+let [cost,key,gain,name]=data[type];
+if(s.money<cost){alert('بودجه کافی نیست');return}
+s.money-=cost;s[key]+=gain;
+if(type==='research')s.world+=3;
+if(type==='infra')s.economy+=2;
+clamp();update();news(name+' با موفقیت انجام شد.');
 }
-if(type==="jobs"){
-cost=12;
-if(s.money<cost)return alert("بودجه کافی نیست!");
-s.money-=cost;s.people+=9;s.economy+=5;
-log("برنامه اشتغال‌زایی اجرا شد.");
-}
-if(type==="health"){
-cost=10;
-if(s.money<cost)return alert("بودجه کافی نیست!");
-s.money-=cost;s.people+=8;s.stability+=3;
-log("خدمات عمومی توسعه پیدا کرد.");
-}
-if(type==="tax"){
-s.money+=12;s.people-=4;s.economy-=2;
-log("اصلاح مالیات درآمد دولت را افزایش داد.");
-}
-if(type==="research"){
-cost=18;
-if(s.money<cost)return alert("بودجه کافی نیست!");
-s.money-=cost;s.economy+=7;s.infra+=3;s.world+=2;
-log("سرمایه‌گذاری فناوری انجام شد.");
-}
-clamp();update();
-}
-
-function chooseMinister(){
-s.minister=document.getElementById("ministerChoice").value;
-if(s.minister==="مدیر اقتصادی")s.economy+=3;
-if(s.minister==="کارشناس فناوری")s.infra+=3;
-if(s.minister==="مدیر توسعه")s.people+=3;
-clamp();update();
-log("وزیر جدید منصوب شد: "+s.minister);
-}
-
 function diplomacy(){
-let p=document.getElementById("partner").value;
-s.world+=5;s.stability+=2;
-clamp();update();
-log("گفت‌وگوی دیپلماتیک با "+p+" انجام شد.");
+let p=document.getElementById('partner').value;
+s.world+=5;clamp();update();
+news('گفت‌وگوی دیپلماتیک با '+p+' انجام شد.');
 }
-
 function trade(){
-let p=document.getElementById("partner").value;
-s.money+=8;s.economy+=3;s.world+=2;
-clamp();update();
-log("همکاری اقتصادی با "+p+" آغاز شد و درآمد ایجاد کرد.");
+let p=document.getElementById('partner').value;
+s.money+=8;s.economy+=2;s.world+=2;
+clamp();update();news('قرارداد تجاری با '+p+' امضا شد.');
 }
-
 function nextYear(){
 s.year++;
-let income=Math.round(s.economy/5)+5;
-s.money+=income-8;
-s.economy+=Math.floor(Math.random()*5)-1;
-s.people+=Math.floor(Math.random()*5)-2;
-s.stability+=Math.floor(Math.random()*5)-2;
-
+let income=Math.round(s.economy/4)+5;
+s.money+=income-10;
 let events=[
-["رشد بازار داخلی",()=>{s.economy+=4;s.money+=5}],
-["افزایش هزینه‌های عمومی",()=>{s.money-=7}],
-["موفقیت در پروژه‌های عمرانی",()=>{s.infra+=5}],
-["افزایش رضایت عمومی",()=>{s.people+=4}],
-["همکاری بین‌المللی جدید",()=>{s.world+=5}],
-["چالش اقتصادی",()=>{s.economy-=4;s.money-=5}],
-["ثبات سیاسی بیشتر",()=>{s.stability+=5}]
+['رشد بازار داخلی',()=>s.economy+=4],
+['افزایش هزینه‌های دولت',()=>s.money-=7],
+['موفقیت پروژه‌های عمرانی',()=>s.infra+=4],
+['رضایت عمومی افزایش یافت',()=>s.people+=4],
+['همکاری جهانی جدید',()=>s.world+=4],
+['رکود اقتصادی',()=>s.economy-=4]
 ];
 let e=events[Math.floor(Math.random()*events.length)];
-e[1]();
-clamp();update();
-log("سال "+s.year+" آغاز شد. درآمد سالانه: "+income+" میلیارد دلار. رویداد: "+e[0]);
+e[1]();clamp();update();
+news('سال '+s.year+'؛ درآمد سالانه '+income+' میلیارد دلار. '+e[0]);
 }
-
-function saveGame(){
-if(!s.country)return;
-localStorage.setItem("neworder_save",JSON.stringify(s));
-alert("بازی ذخیره شد!");
+function save(){
+if(!s)return;
+localStorage.setItem('neworder2',JSON.stringify(s));
+alert('بازی ذخیره شد.');
 }
-
-function loadGame(){
-let data=localStorage.getItem("neworder_save");
-if(!data)return alert("ذخیره‌ای پیدا نشد!");
-s=JSON.parse(data);
-document.getElementById("setup").style.display="none";
-document.getElementById("game").style.display="block";
-update();
-log("ذخیره بازی بارگذاری شد.");
+function load(){
+let d=localStorage.getItem('neworder2');
+if(!d){alert('ذخیره‌ای وجود ندارد.');return}
+s=JSON.parse(d);
+document.getElementById('start').style.display='none';
+document.getElementById('game').style.display='block';
+update();news('بازی بارگذاری شد.');
 }
-
-function resetGame(){
-if(confirm("بازی از ابتدا شروع شود؟")){
-localStorage.removeItem("neworder_save");
-location.reload();
+function reset(){
+if(confirm('بازی از اول شروع شود؟')){
+localStorage.removeItem('neworder2');location.reload();
 }
 }
 </script>
