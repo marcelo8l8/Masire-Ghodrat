@@ -1,0 +1,12 @@
+
+{
+  "name": "NEW ORDER",
+  "short_name": "NEW ORDER",
+  "description": "Global Country Management Simulator",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
+  "theme_color": "#17243a"
+}
