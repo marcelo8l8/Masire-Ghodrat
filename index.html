@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسیر قدرت | شبیه‌ساز مدیریت کشور</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f5f7fb;font-family:Tahoma,Arial}
+header{background:#17243a;padding:20px;text-align:center;border-bottom:2px solid #32b8ff}
+h1{color:#38bdff;margin:5px}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:#1b2a41;padding:16px;border-radius:14px;margin:14px 0;border:1px solid #30445f}
+h2{color:#55c7ff;font-size:19px}
+select,button{padding:12px;border:0;border-radius:9px;font-size:15px;margin:5px}
+select{background:#fff;width:100%}
+button{background:#087fc2;color:white;cursor:pointer}
+button:hover{background:#0a9be8}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#263b57;padding:13px;border-radius:10px;text-align:center}
+.stat b{display:block;color:#55c7ff;font-size:22px;margin-top:8px}
+.action{width:100%;margin:5px 0;text-align:right;background:#263b57}
+.action:hover{background:#315477}
+#log{line-height:2;color:#d3e5f5}
+.small{color:#9bb1c9;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 مسیر قدرت</h1>
+<p>شبیه‌ساز مدیریت کشورها</p>
+</header>
+<main>
+<div class="card" id="start">
+<h2>انتخاب کشور</h2>
+<p>کشور موردنظرت را انتخاب کن و مدیریت آن را به دست بگیر.</p>
+<select id="country">
+<option>ایران</option><option>آمریکا</option>
+<option>چین</option><option>روسیه</option>
+<option>آلمان</option><option>فرانسه</option>
+<option>ژاپن</option><option>ترکیه</option>
+<option>عربستان</option><option>هند</option>
+</select>
+<button onclick="startGame()">شروع حکومت</button>
+</div>
+
+<div id="game" style="display:none">
+<div class="card">
+<h2 id="countryName">کشور</h2>
+<p>سال حکومت: <b id="year">2026</b> | دوره: <b id="turn">1</b></p>
+<div class="stats">
+<div class="stat">اقتصاد<b id="economy">60</b></div>
+<div class="stat">رضایت مردم<b id="people">65</b></div>
+<div class="stat">قدرت کشور<b id="power">50</b></div>
+<div class="stat">بودجه<b id="money">100</b></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🏛️ تصمیم‌های دولت</h2>
+<button class="action" onclick="decision('economy')">📈 سرمایه‌گذاری در اقتصاد (۲۰ بودجه)</button>
+<button class="action" onclick="decision('people')">🏥 بهبود خدمات عمومی (۱۵ بودجه)</button>
+<button class="action" onclick="decision('power')">🏗️ توسعه زیرساخت‌ها (۲۰ بودجه)</button>
+<button class="action" onclick="decision('tax')">💰 کاهش مالیات (۱۰ بودجه)</button>
+</div>
+
+<div class="card">
+<h2>📊 وضعیت حکومت</h2>
+<p id="status">وضعیت کشور پایدار است.</p>
+<button onclick="nextTurn()">⏩ رفتن به سال بعد</button>
+<button onclick="saveGame()">💾 ذخیره بازی</button>
+<button onclick="resetGame()">شروع دوباره</button>
+</div>
+
+<div class="card">
+<h2>📜 گزارش اتفاقات</h2>
+<div id="log">حکومت شما آغاز شد!</div>
+</div>
+</div>
+</main>
+<script>
+let s={country:"",year:2026,turn:1,economy:60,people:65,power:50,money:100};
+function render(){
+document.getElementById("countryName").textContent="کشور: "+s.country;
+["year","turn","economy","people","power","money"].forEach(k=>{
+document.getElementById(k).textContent=s[k];
+});
+document.getElementById("status").textContent=
+s.people<30?"هشدار: نارضایتی مردم افزایش یافته است!":
+s.economy<30?"هشدار: اقتصاد کشور ضعیف شده است!":
+"وضعیت کشور پایدار است.";
+}
+function startGame(){
+s.country=document.getElementById("country").value;
+document.getElementById("start").style.display="none";
+document.getElementById("game").style.display="block";
+render();
+}
+function report(t){
+document.getElementById("log").innerHTML=t+"<br>"+document.getElementById("log").innerHTML;
+}
+function decision(type){
+let cost={economy:20,people:15,power:20,tax:10}[type];
+if(s.money<cost){report("بودجه کافی نیست!");return;}
+s.money-=cost;
+if(type==="economy"){s.economy+=8;report("سرمایه‌گذاری اقتصادی انجام شد.");}
+if(type==="people"){s.people+=10;report("خدمات عمومی بهبود یافت.");}
+if(type==="power"){s.power+=8;report("زیرساخت‌های کشور توسعه یافت.");}
+if(type==="tax"){s.people+=5;s.economy-=2;report("مالیات کاهش یافت.");}
+limit();render();
+}
+function nextTurn(){
+s.year++;s.turn++;
+s.money+=15;
+s.economy+=Math.floor(Math.random()*7)-2;
+s.people+=Math.floor(Math.random()*5)-2;
+s.power+=Math.floor(Math.random()*3);
+report("سال جدید آغاز شد؛ درآمد سالانه به بودجه اضافه شد.");
+limit();render();
+}
+function limit(){
+["economy","people","power"].forEach(k=>s[k]=Math.max(0,Math.min(100,s[k])));
+}
+function saveGame(){
+localStorage.setItem("masirePower",JSON.stringify(s));
+report("بازی ذخیره شد.");
+}
+function resetGame(){
+if(confirm("بازی از اول شروع شود؟")){
+localStorage.removeItem("masirePower");location.reload();
+}
+}
+let old=localStorage.getItem("masirePower");
+if(old){
+try{s=JSON.parse(old);document.getElementById("start").style.display="none";document.getElementById("game").style.display="block";render();}catch(e){}
+}
+</script>
+</body>
+</html>
