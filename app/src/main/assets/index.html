@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEW ORDER</title>
+<style>
+body{background:#101827;color:white;font-family:Tahoma;text-align:center;padding:20px}
+h1{color:#38bdff}
+button{padding:14px;margin:8px;border:0;border-radius:9px;background:#087fc2;color:white}
+</style>
+</head>
+<body>
+<h1>🌍 NEW ORDER</h1>
+<h2>بازی مدیریت کشور</h2>
+<p>نسخه اندروید آفلاین</p>
+<p>کشور خود را انتخاب کن:</p>
+<select id="country">
+<option>ایران</option>
+<option>آمریکا</option>
+<option>چین</option>
+<option>روسیه</option>
+<option>آلمان</option>
+</select>
+<br>
+<button onclick="start()">شروع حکومت</button>
+<h2 id="result"></h2>
+<script>
+function start(){
+document.getElementById("result").innerText=
+"حکومت شما در کشور "+document.getElementById("country").value+" آغاز شد!";
+}
+</script>
+</body>
+</html>
